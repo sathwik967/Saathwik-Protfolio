@@ -3,7 +3,8 @@ import { ArrowUp, Github, Linkedin, Mail, Instagram } from "lucide-react";
 
 export default function Footer() {
   const handleScrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
   };
 
   return (
@@ -26,6 +27,7 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <a 
               href="mailto:sathwiksalian1515@gmail.com"
+              aria-label="Email"
               className="p-2.5 rounded-full bg-white border border-[#E5E7EB] hover:border-[#A3E635] hover:text-[#A3E635] transition-colors text-[#6B7280] shadow-xs"
             >
               <Mail className="w-4 h-4" />
@@ -34,6 +36,7 @@ export default function Footer() {
               href="https://github.com/sathwik967" 
               target="_blank" 
               rel="noopener noreferrer"
+              aria-label="GitHub"
               className="p-2.5 rounded-full bg-white border border-[#E5E7EB] hover:border-[#A3E635] hover:text-[#A3E635] transition-colors text-[#6B7280] shadow-xs"
             >
               <Github className="w-4 h-4" />
@@ -42,6 +45,7 @@ export default function Footer() {
               href="https://www.linkedin.com/in/sathwik-salian-83b55a288/" 
               target="_blank" 
               rel="noopener noreferrer"
+              aria-label="LinkedIn"
               className="p-2.5 rounded-full bg-white border border-[#E5E7EB] hover:border-[#A3E635] hover:text-[#A3E635] transition-colors text-[#6B7280] shadow-xs"
             >
               <Linkedin className="w-4 h-4" />
@@ -50,6 +54,7 @@ export default function Footer() {
               href="https://www.instagram.com/" 
               target="_blank" 
               rel="noopener noreferrer"
+              aria-label="Instagram"
               className="p-2.5 rounded-full bg-white border border-[#E5E7EB] hover:border-[#A3E635] hover:text-[#A3E635] transition-colors text-[#6B7280] shadow-xs"
             >
               <Instagram className="w-4 h-4" />

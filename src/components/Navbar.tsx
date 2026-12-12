@@ -8,74 +8,88 @@ interface NavLinkItem {
   targetId: string;
 }
 
+const NAV_LINKS: NavLinkItem[] = [
+  { name: "Home", targetId: "hero" },
+  { name: "About", targetId: "who-i-am" },
+  { name: "Education", targetId: "education" },
+  { name: "Skills", targetId: "technical-skills" },
+  { name: "Experience", targetId: "experience" },
+  { name: "Projects", targetId: "featured-projects" },
+  { name: "Certifications", targetId: "certifications" },
+  { name: "Achievements", targetId: "achievements" },
+  { name: "Contact", targetId: "contact" },
+];
+
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
   const [isResumeOpen, setIsResumeOpen] = useState(false);
 
-  const navLinks: NavLinkItem[] = [
-    { name: "Home", targetId: "hero" },
-    { name: "About", targetId: "who-i-am" },
-    { name: "Education", targetId: "education" },
-    { name: "Skills", targetId: "technical-skills" },
-    { name: "Experience", targetId: "experience" },
-    { name: "Projects", targetId: "featured-projects" },
-    { name: "Certifications", targetId: "certifications" },
-    { name: "Achievements", targetId: "achievements" },
-    { name: "Contact", targetId: "contact" },
-  ];
-
   useEffect(() => {
-    const handleScroll = () => {
-      // 1. Shadow and background opacity on scroll
-      setIsScrolled(window.scrollY > 20);
+    let rafId = 0;
 
-      // 2. Active section tracking based on scroll position
-      const scrollPosition = window.scrollY + 120; // offset of navbar height + safe padding
+    const updateOnScroll = () => {
+      rafId = 0;
+      const scrollY = window.scrollY;
+      setIsScrolled((prev) => {
+        const next = scrollY > 20;
+        return prev === next ? prev : next;
+      });
 
-      // If we are at the very bottom, highlight contact
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50) {
-        setActiveSection("contact");
+      const scrollPosition = scrollY + 130;
+
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 50) {
+        setActiveSection((prev) => (prev === "contact" ? prev : "contact"));
         return;
       }
 
-      for (const link of navLinks) {
+      for (const link of NAV_LINKS) {
         const el = document.getElementById(link.targetId);
         if (el) {
           const top = el.offsetTop;
           const height = el.offsetHeight;
           if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(link.targetId);
+            setActiveSection((prev) => (prev === link.targetId ? prev : link.targetId));
             break;
           }
         }
       }
     };
 
-    window.addEventListener("scroll", handleScroll);
-    // Trigger once on mount
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(updateOnScroll);
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    updateOnScroll();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isResumeOpen) {
-        setIsResumeOpen(false);
+      if (e.key === "Escape") {
+        if (isResumeOpen) setIsResumeOpen(false);
+        else if (isMobileMenuOpen) setIsMobileMenuOpen(false);
       }
     };
     if (isResumeOpen) {
       document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
     } else {
       document.body.style.overflow = "";
+    }
+    if (isResumeOpen || isMobileMenuOpen) {
+      window.addEventListener("keydown", handleKeyDown);
     }
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isResumeOpen]);
+  }, [isResumeOpen, isMobileMenuOpen]);
 
   const handlePrint = () => {
     const iframe = document.getElementById("resume-iframe") as HTMLIFrameElement;
@@ -90,21 +104,20 @@ export default function Navbar() {
     }
   };
 
-  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement | HTMLDivElement>, targetId: string) => {
+  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
     setIsMobileMenuOpen(false);
 
     const element = document.getElementById(targetId);
     if (element) {
-      const offset = 84; // Navbar height offset
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
+      const offset = 92; // Navbar height + top spacing offset
+      const elementTop = element.getBoundingClientRect().top + window.scrollY;
+      const offsetPosition = Math.max(0, elementTop - offset);
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       window.scrollTo({
         top: offsetPosition,
-        behavior: "smooth"
+        behavior: prefersReducedMotion ? "auto" : "smooth"
       });
     }
   };
@@ -116,16 +129,17 @@ export default function Navbar() {
         id="main-navbar"
       >
       <div 
-        className={`w-full max-w-[1400px] pointer-events-auto rounded-2xl border transition-all duration-500 flex items-center justify-between px-4 lg:px-6 backdrop-blur-md ${
+        className={`w-full max-w-[1400px] pointer-events-auto rounded-2xl border transition-[background-color,border-color,box-shadow,height] duration-300 flex items-center justify-between px-4 lg:px-6 backdrop-blur-md ${
           isScrolled
-            ? "bg-white/85 border-[#E5E7EB] shadow-[0_10px_40px_-10px_rgba(17,24,39,0.12)] h-[72px]"
+            ? "bg-white/90 border-[#E5E7EB] shadow-[0_10px_40px_-10px_rgba(17,24,39,0.12)] h-[72px]"
             : "bg-white/80 border-[#E5E7EB]/65 shadow-[0_8px_30px_-5px_rgba(17,24,39,0.03)] h-[80px]"
         }`}
       >
         {/* 1. Left Side: Modern Logo */}
-        <div
+        <a
+          href="#hero"
           onClick={(e) => handleScrollTo(e, "hero")}
-          className="flex items-center gap-2 cursor-pointer group shrink-0"
+          className="flex items-center gap-2 cursor-pointer group shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#84CC16]"
           id="navbar-logo"
         >
           <span className="font-display font-extrabold text-xl lg:text-2xl tracking-tight text-[#111827] transition-transform duration-300 group-hover:scale-[1.02] whitespace-nowrap">
@@ -133,18 +147,18 @@ export default function Navbar() {
             <span className="inline sm:hidden">SR</span>
           </span>
           <span className="w-2.5 h-2.5 rounded-full bg-[#A3E635] group-hover:scale-125 transition-transform duration-300 animate-pulse shrink-0 shadow-[0_0_8px_#A3E635]" />
-        </div>
+        </a>
 
         {/* 2. Center: Navigation Links (Desktop) */}
-        <nav className="hidden lg:flex items-center justify-center gap-3 xl:gap-6 flex-1 px-4" id="navbar-desktop-nav">
-          {navLinks.map((link) => {
+        <nav className="hidden lg:flex items-center justify-center gap-3 xl:gap-6 flex-1 px-4" id="navbar-desktop-nav" aria-label="Primary navigation">
+          {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.targetId;
             return (
               <a
                 key={link.targetId}
                 href={`#${link.targetId}`}
                 onClick={(e) => handleScrollTo(e, link.targetId)}
-                className={`relative py-1.5 font-sans font-medium text-[11px] xl:text-[13px] 2xl:text-sm tracking-wide transition-colors duration-300 group whitespace-nowrap ${
+                className={`relative py-1.5 font-sans font-medium text-[11px] xl:text-[13px] 2xl:text-sm tracking-wide transition-colors duration-300 group whitespace-nowrap rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#84CC16] ${
                   isActive ? "text-[#A3E635] font-semibold" : "text-[#6B7280] hover:text-[#A3E635]"
                 }`}
               >
@@ -169,16 +183,18 @@ export default function Navbar() {
           {/* Resume Button */}
           <button
             onClick={() => setIsResumeOpen(true)}
-            className="hidden lg:flex items-center justify-center px-4 py-1.5 xl:py-2 bg-[#111827] hover:bg-[#A3E635] text-white hover:text-[#111827] font-semibold text-xs xl:text-sm rounded-full transition-colors duration-300 shadow-sm whitespace-nowrap shrink-0"
+            className="hidden lg:flex items-center justify-center px-4 py-1.5 xl:py-2 bg-[#111827] hover:bg-[#A3E635] text-white hover:text-[#111827] font-semibold text-xs xl:text-sm rounded-full transition-colors duration-300 shadow-sm whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#84CC16]"
           >
             Resume
           </button>
 
           {/* Mobile Hamburguer Menu Trigger */}
           <button
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden p-2 text-[#111827] hover:text-[#A3E635] hover:bg-[#F9FAFB] rounded-lg transition-colors duration-200 cursor-pointer shrink-0"
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            className="lg:hidden p-2.5 text-[#111827] hover:text-[#A3E635] hover:bg-[#F9FAFB] rounded-lg transition-colors duration-200 cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#84CC16]"
             aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="navbar-mobile-menu"
             id="navbar-hamburger-btn"
           >
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -190,25 +206,22 @@ export default function Navbar() {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: "easeInOut" }}
-            className="absolute top-[88px] left-4 right-4 bg-white/95 border border-[#E5E7EB] rounded-2xl shadow-2xl backdrop-blur-md overflow-hidden lg:hidden pointer-events-auto"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="absolute top-[88px] left-4 right-4 bg-white/95 border border-[#E5E7EB] rounded-2xl shadow-2xl backdrop-blur-md overflow-hidden lg:hidden pointer-events-auto max-h-[calc(100vh-110px)] overflow-y-auto"
             id="navbar-mobile-menu"
           >
-            <div className="px-5 py-4 flex flex-col space-y-2">
-              {navLinks.map((link, idx) => {
+            <div className="px-5 py-4 flex flex-col space-y-1.5">
+              {NAV_LINKS.map((link) => {
                 const isActive = activeSection === link.targetId;
                 return (
-                  <motion.a
+                  <a
                     key={link.targetId}
                     href={`#${link.targetId}`}
-                    initial={{ opacity: 0, x: -5 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.03 }}
                     onClick={(e) => handleScrollTo(e, link.targetId)}
-                    className={`flex items-center justify-between px-4 py-2.5 rounded-xl font-sans font-medium text-sm tracking-wide transition-all duration-200 ${
+                    className={`flex items-center justify-between px-4 py-2.5 rounded-xl font-sans font-medium text-sm tracking-wide transition-colors duration-200 ${
                       isActive
                         ? "bg-[#F9FAFB] text-[#A3E635] font-semibold"
                         : "text-[#6B7280] hover:bg-[#F9FAFB] hover:text-[#A3E635]"
@@ -220,9 +233,21 @@ export default function Navbar() {
                         isActive ? "scale-100" : "scale-0"
                       }`}
                     />
-                  </motion.a>
+                  </a>
                 );
               })}
+
+              <div className="pt-2 border-t border-[#E5E7EB]">
+                <button
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsResumeOpen(true);
+                  }}
+                  className="w-full flex items-center justify-center px-4 py-2.5 bg-[#111827] hover:bg-[#A3E635] text-white hover:text-[#111827] font-semibold text-sm rounded-xl transition-colors duration-300 shadow-sm cursor-pointer"
+                >
+                  Resume
+                </button>
+              </div>
             </div>
           </motion.div>
         )}

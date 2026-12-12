@@ -25,7 +25,6 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Button clicked");
     setValidationError("");
     setSubmitStatus("idle");
 
@@ -53,7 +52,6 @@ export default function Contact() {
       return;
     }
 
-    console.log("Validation passed");
     setIsSubmitting(true);
 
     const templateParams = {
@@ -66,15 +64,13 @@ export default function Contact() {
       email: email.trim()
     };
 
-    console.log("Calling EmailJS");
     emailjs.send(
       "service_b95pkaq",
       "template_r5mjmu8",
       templateParams,
       "qWdbLDUZM-kipuPX2"
     )
-    .then((response) => {
-      console.log("EmailJS success", response);
+    .then(() => {
       setIsSubmitting(false);
       setSubmitStatus("success");
       setFormData({ name: "", email: "", subject: "", message: "" });
@@ -89,10 +85,10 @@ export default function Contact() {
   return (
     <motion.section 
       id="contact" 
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="py-28 bg-[#FFFFFF] border-t border-[#E5E7EB] relative overflow-hidden"
     >
       {/* Background visual detail */}
@@ -128,12 +124,12 @@ export default function Contact() {
                 href="mailto:sathwiksalian1515@gmail.com"
                 className="flex items-center gap-4 p-4 rounded-2xl border border-[#E5E7EB] bg-white hover:border-[#A3E635] hover:shadow-[0_12px_30px_rgba(163,230,53,0.06)] transition-all duration-300 group shadow-xs"
               >
-                <div className="w-10 h-10 rounded-lg bg-[#F9FAFB] border border-[#E5E7EB] flex items-center justify-center text-[#A3E635] group-hover:bg-white transition-colors duration-300">
+                <div className="w-10 h-10 rounded-lg bg-[#F9FAFB] border border-[#E5E7EB] flex items-center justify-center text-[#A3E635] group-hover:bg-white transition-colors duration-300 shrink-0">
                   <Mail className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-[9px] font-mono font-semibold text-[#6B7280]/60 uppercase tracking-wider">Email</p>
-                  <p className="text-sm font-semibold text-[#111827]">sathwiksalian1515@gmail.com</p>
+                  <p className="text-sm font-semibold text-[#111827] break-all sm:break-normal">sathwiksalian1515@gmail.com</p>
                 </div>
               </a>
 
@@ -170,6 +166,7 @@ export default function Contact() {
                 href="https://github.com/sathwik967" 
                 target="_blank" 
                 rel="noopener noreferrer"
+                aria-label="GitHub"
                 className="w-10 h-10 rounded-full bg-white hover:bg-[#F9FAFB] flex items-center justify-center border border-[#E5E7EB] hover:border-[#A3E635] hover:text-[#A3E635] transition-all text-[#6B7280] shadow-xs"
               >
                 <Github className="w-4.5 h-4.5" />
@@ -178,6 +175,7 @@ export default function Contact() {
                 href="https://www.linkedin.com/in/sathwik-salian-83b55a288/" 
                 target="_blank" 
                 rel="noopener noreferrer"
+                aria-label="LinkedIn"
                 className="w-10 h-10 rounded-full bg-white hover:bg-[#F9FAFB] flex items-center justify-center border border-[#E5E7EB] hover:border-[#A3E635] hover:text-[#A3E635] transition-all text-[#6B7280] shadow-xs"
               >
                 <Linkedin className="w-4.5 h-4.5" />
@@ -211,7 +209,7 @@ export default function Contact() {
                   </div>
                   <button 
                     onClick={() => setSubmitStatus("idle")}
-                    className="mt-4 bg-gradient-to-r from-[#A3E635] to-[#84CC16] hover:from-[#84CC16] hover:to-[#A3E635] text-black font-semibold text-xs px-5 py-2.5 rounded-full transition-all duration-300 shadow-[0_4px_12px_rgba(163,230,53,0.25)] hover:shadow-[0_8px_20px_rgba(163,230,53,0.4)]"
+                    className="mt-4 bg-gradient-to-r from-[#A3E635] to-[#84CC16] hover:from-[#84CC16] hover:to-[#A3E635] text-black font-semibold text-xs px-5 py-2.5 rounded-full transition-all duration-300 shadow-[0_4px_12px_rgba(163,230,53,0.25)] hover:shadow-[0_8px_20px_rgba(163,230,53,0.4)] cursor-pointer"
                   >
                     Send Another Message
                   </button>
@@ -227,6 +225,7 @@ export default function Contact() {
                         type="text" 
                         id="name" 
                         name="name" 
+                        autoComplete="name"
                         value={formData.name}
                         onChange={handleInputChange}
                         required
@@ -238,9 +237,10 @@ export default function Contact() {
                     <div className="space-y-2">
                       <label htmlFor="email" className="text-[10px] font-semibold font-mono text-[#6B7280] uppercase tracking-wider">Email *</label>
                       <input 
-                        type="type" 
+                        type="email" 
                         id="email" 
                         name="email" 
+                        autoComplete="email"
                         value={formData.email}
                         onChange={handleInputChange}
                         required
@@ -282,12 +282,12 @@ export default function Contact() {
                   </div>
 
                   {submitStatus === "error" && (
-                    <p className="text-sm font-semibold text-red-600 text-center font-sans">
+                    <p role="alert" className="text-sm font-semibold text-red-600 text-center font-sans">
                       Failed to send message. Please try again.
                     </p>
                   )}
                   {validationError && (
-                    <p className="text-sm font-semibold text-red-600 text-center font-sans">
+                    <p role="alert" className="text-sm font-semibold text-red-600 text-center font-sans">
                       {validationError}
                     </p>
                   )}

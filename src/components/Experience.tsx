@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
   Briefcase, 
@@ -89,6 +89,19 @@ export default function Experience() {
   const [selectedExperience, setSelectedExperience] = useState<ExperienceItem | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  useEffect(() => {
+    if (!selectedExperience) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedExperience(null);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedExperience]);
+
   const swipeConfidenceThreshold = 10000;
   const swipePower = (offset: number, velocity: number) => {
     return Math.abs(offset) * velocity;
@@ -172,7 +185,7 @@ export default function Experience() {
               {experiences.map((exp) => (
                 <div key={exp.id} className="min-w-full px-1 flex">
                   {/* Main Experience Card */}
-                  <div className="group w-full bg-white rounded-3xl border border-[#E5E7EB] hover:border-[#A3E635] shadow-[0_4px_25px_rgba(17,24,39,0.015)] hover:shadow-[0_20px_45px_rgba(163,230,53,0.07)] hover:-translate-y-1 transition-all duration-300 relative overflow-hidden p-6 md:p-8 lg:p-10 cursor-grab active:cursor-grabbing flex-1">
+                  <div className="group w-full bg-white rounded-3xl border border-[#E5E7EB] hover:border-[#A3E635] shadow-[0_4px_25px_rgba(17,24,39,0.015)] hover:shadow-[0_20px_45px_rgba(163,230,53,0.07)] hover:-translate-y-1 transition-[transform,border-color,box-shadow] duration-300 relative overflow-hidden p-6 md:p-8 lg:p-10 cursor-grab active:cursor-grabbing flex-1">
                     {/* Top Accent Gradient Line */}
                     <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#A3E635] to-transparent opacity-80" />
 
@@ -187,12 +200,14 @@ export default function Experience() {
                             e.stopPropagation();
                             setSelectedExperience(exp);
                           }}
-                          className="relative w-full rounded-2xl overflow-hidden border border-[#E5E7EB] hover:border-[#A3E635] bg-[#F9FAFB] p-3 cursor-pointer shadow-[0_4px_20px_rgba(17,24,39,0.03)] hover:shadow-[0_15px_35px_rgba(163,230,53,0.14)] transition-all duration-300 group/cert"
+                          className="relative w-full rounded-2xl overflow-hidden border border-[#E5E7EB] hover:border-[#A3E635] bg-[#F9FAFB] p-3 cursor-pointer shadow-[0_4px_20px_rgba(17,24,39,0.03)] hover:shadow-[0_15px_35px_rgba(163,230,53,0.14)] transition-[border-color,box-shadow] duration-300 group/cert"
                         >
                           <div className={`relative w-full ${exp.aspectClass} rounded-xl overflow-hidden bg-white border border-[#E5E7EB]/60`}>
                             <img 
                               src={exp.certificateImage} 
                               alt={exp.certificateAlt}
+                              loading="lazy"
+                              decoding="async"
                               className={`w-full h-full ${exp.imageFitClass} group-hover/cert:scale-105 transition-transform duration-500 ease-out pointer-events-none`}
                             />
                             {/* Interactive hover layer */}
@@ -261,8 +276,8 @@ export default function Experience() {
                                 <motion.span
                                   key={index}
                                   whileHover={{ scale: 1.04, y: -2 }}
-                                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium font-sans text-[#6B7280] hover:text-[#111827] bg-[#F9FAFB] border border-[#E5E7EB] hover:border-[#A3E635] hover:bg-[#A3E635]/5 transition-all duration-200 cursor-default"
+                                  transition={{ type: "spring", stiffness: 400, damping: 18 }}
+                                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium font-sans text-[#6B7280] hover:text-[#111827] bg-[#F9FAFB] border border-[#E5E7EB] hover:border-[#A3E635] hover:bg-[#A3E635]/5 transition-[color,border-color,background-color] duration-200 cursor-default"
                                 >
                                   <span className="w-1.5 h-1.5 rounded-full bg-[#A3E635] shrink-0" />
                                   {item}
@@ -301,7 +316,7 @@ export default function Experience() {
             
             {/* Mobile Previous Arrow */}
             <button
-              className="sm:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-sm hover:border-[#A3E635] hover:text-[#84CC16] active:scale-95 transition-all"
+              className="sm:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-sm hover:border-[#A3E635] hover:text-[#84CC16] active:scale-95 transition-all cursor-pointer"
               onClick={() => paginate(-1)}
               aria-label="Previous Experience"
             >
@@ -314,10 +329,10 @@ export default function Experience() {
                 <button
                   key={index}
                   onClick={() => setCurrentIndex(index)}
-                  className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                     index === currentIndex
                       ? "bg-[#A3E635] scale-125 shadow-[0_0_8px_rgba(163,230,53,0.5)] w-4"
-                      : "bg-[#E5E7EB] hover:bg-[#D1D5DB]"
+                      : "w-2.5 bg-[#E5E7EB] hover:bg-[#D1D5DB]"
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />
@@ -326,7 +341,7 @@ export default function Experience() {
 
             {/* Mobile Next Arrow */}
             <button
-              className="sm:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-sm hover:border-[#A3E635] hover:text-[#84CC16] active:scale-95 transition-all"
+              className="sm:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-sm hover:border-[#A3E635] hover:text-[#84CC16] active:scale-95 transition-all cursor-pointer"
               onClick={() => paginate(1)}
               aria-label="Next Experience"
             >

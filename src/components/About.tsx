@@ -38,10 +38,10 @@ export default function About() {
   return (
     <motion.section 
       id="who-i-am" 
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="py-28 bg-[#FFFFFF] border-y border-[#E5E7EB] relative overflow-hidden"
     >
       {/* Background visual detail */}
@@ -81,7 +81,7 @@ export default function About() {
                 key={i}
                 whileHover={{ x: 6 }}
                 transition={{ duration: 0.2, ease: "easeOut" }}
-                className="flex items-center gap-5 p-5 rounded-2xl bg-white border border-[#E5E7EB] hover:border-[#A3E635] hover:shadow-[0_12px_30px_rgba(163,230,53,0.06)] transition-all shadow-xs duration-300"
+                className="flex items-center gap-5 p-5 rounded-2xl bg-white border border-[#E5E7EB] hover:border-[#A3E635] hover:shadow-[0_12px_30px_rgba(163,230,53,0.06)] transition-[border-color,box-shadow] shadow-xs duration-300"
               >
                 <div className="p-3 rounded-xl bg-[#F9FAFB] border border-[#E5E7EB] flex-shrink-0 text-[#A3E635] shadow-xs">
                   {panel.icon}

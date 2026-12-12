@@ -6,10 +6,10 @@ export default function Education() {
   return (
     <motion.section 
       id="education" 
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="py-28 bg-[#FFFFFF] border-y border-[#E5E7EB] relative overflow-hidden"
     >
       {/* Background visual detail */}
@@ -33,8 +33,8 @@ export default function Education() {
         <div className="max-w-4xl mx-auto">
           <motion.div
             whileHover={{ y: -6 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            className="group relative bg-white rounded-3xl p-8 md:p-12 border border-[#E5E7EB] hover:border-[#A3E635] shadow-[0_4px_25px_rgba(17,24,39,0.015)] hover:shadow-[0_15px_35px_rgba(163,230,53,0.06)] hover:ring-1 hover:ring-[#A3E635]/30 transition-all duration-300"
+            transition={{ duration: 0.25, ease: "easeOut" }}
+            className="group relative bg-white rounded-3xl p-8 md:p-12 border border-[#E5E7EB] hover:border-[#A3E635] shadow-[0_4px_25px_rgba(17,24,39,0.015)] hover:shadow-[0_15px_35px_rgba(163,230,53,0.06)] hover:ring-1 hover:ring-[#A3E635]/30 transition-[border-color,box-shadow] duration-300"
           >
             {/* Top Accent Gradient Line */}
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#A3E635] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-t-3xl" />

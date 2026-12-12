@@ -52,24 +52,25 @@ export default function Achievements() {
   };
 
   useEffect(() => {
+    if (!selectedImage) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") {
-        paginate(-1);
-      } else if (e.key === "ArrowRight") {
-        paginate(1);
-      }
+      if (e.key === "Escape") setSelectedImage(null);
     };
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedImage]);
 
   return (
     <motion.section 
       id="achievements" 
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className="py-28 bg-[#FFFFFF] border-t border-[#E5E7EB] relative overflow-hidden"
     >
       {/* Background radial effects */}
@@ -96,11 +97,18 @@ export default function Achievements() {
         </div>
 
         {/* Carousel Container */}
-        <div className="max-w-6xl mx-auto relative px-0 sm:px-12">
+        <div
+          className="max-w-6xl mx-auto relative px-0 sm:px-12 outline-none"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") paginate(-1);
+            else if (e.key === "ArrowRight") paginate(1);
+          }}
+        >
           
           {/* Navigation Arrows Desktop */}
           <button
-            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 hidden sm:flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-[0_4px_15px_rgba(17,24,39,0.05)] hover:border-[#A3E635] hover:text-[#84CC16] transition-all duration-300 hover:scale-110"
+            className="absolute left-0 top-1/2 -translate-y-1/2 z-20 hidden sm:flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-[0_4px_15px_rgba(17,24,39,0.05)] hover:border-[#A3E635] hover:text-[#84CC16] transition-all duration-300 hover:scale-110 cursor-pointer"
             onClick={() => paginate(-1)}
             aria-label="Previous Certificate"
           >
@@ -108,7 +116,7 @@ export default function Achievements() {
           </button>
 
           <button
-            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 hidden sm:flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-[0_4px_15px_rgba(17,24,39,0.05)] hover:border-[#A3E635] hover:text-[#84CC16] transition-all duration-300 hover:scale-110"
+            className="absolute right-0 top-1/2 -translate-y-1/2 z-20 hidden sm:flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-[0_4px_15px_rgba(17,24,39,0.05)] hover:border-[#A3E635] hover:text-[#84CC16] transition-all duration-300 hover:scale-110 cursor-pointer"
             onClick={() => paginate(1)}
             aria-label="Next Certificate"
           >
@@ -116,7 +124,7 @@ export default function Achievements() {
           </button>
 
           {/* Slider Viewport */}
-          <div className="overflow-hidden rounded-3xl pb-6">
+          <div className="overflow-hidden rounded-3xl pt-2 pb-6">
             <motion.div
               className="flex items-stretch"
               animate={{ x: `-${currentIndex * 100}%` }}
@@ -154,6 +162,8 @@ export default function Achievements() {
                             <img 
                               src={cert.image} 
                               alt={`${cert.tournament} Certificate`}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover group-hover/cert:scale-105 transition-transform duration-500 ease-out pointer-events-none"
                             />
                             {/* Interactive hover layer */}
@@ -250,7 +260,7 @@ export default function Achievements() {
             
             {/* Mobile Previous Arrow */}
             <button
-              className="sm:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-sm hover:border-[#A3E635] hover:text-[#84CC16] active:scale-95 transition-all"
+              className="sm:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-sm hover:border-[#A3E635] hover:text-[#84CC16] active:scale-95 transition-all cursor-pointer"
               onClick={() => paginate(-1)}
               aria-label="Previous Certificate"
             >
@@ -263,10 +273,10 @@ export default function Achievements() {
                 <button
                   key={index}
                   onClick={() => setCurrentIndex(index)}
-                  className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                  className={`h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
                     index === currentIndex
                       ? "bg-[#A3E635] scale-125 shadow-[0_0_8px_rgba(163,230,53,0.5)] w-4"
-                      : "bg-[#E5E7EB] hover:bg-[#D1D5DB]"
+                      : "w-2.5 bg-[#E5E7EB] hover:bg-[#D1D5DB]"
                   }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />
@@ -275,7 +285,7 @@ export default function Achievements() {
 
             {/* Mobile Next Arrow */}
             <button
-              className="sm:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-sm hover:border-[#A3E635] hover:text-[#84CC16] active:scale-95 transition-all"
+              className="sm:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white border border-[#E5E7EB] text-[#111827] shadow-sm hover:border-[#A3E635] hover:text-[#84CC16] active:scale-95 transition-all cursor-pointer"
               onClick={() => paginate(1)}
               aria-label="Next Certificate"
             >
@@ -311,7 +321,8 @@ export default function Achievements() {
                 </div>
                 <button
                   onClick={() => setSelectedImage(null)}
-                  className="p-2 text-[#6B7280] hover:text-black hover:bg-[#E5E7EB] rounded-xl transition-colors"
+                  className="p-2 text-[#6B7280] hover:text-black hover:bg-[#E5E7EB] rounded-xl transition-colors cursor-pointer"
+                  aria-label="Close certificate preview"
                 >
                   <X className="w-5 h-5" />
                 </button>

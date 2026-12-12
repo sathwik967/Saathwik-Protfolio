@@ -82,9 +82,9 @@ export default function Projects() {
               key={project.id}
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: idx * 0.08 }}
-              className="group flex flex-col bg-white rounded-2xl border border-[#E5E7EB] hover:border-[#A3E635] hover:ring-1 hover:ring-[#A3E635]/30 shadow-[0_4px_25px_rgba(17,24,39,0.015)] hover:shadow-[0_15px_35px_rgba(163,230,53,0.1)] hover:-translate-y-1.5 transition-all duration-300 relative overflow-hidden h-full"
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.45, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="group flex flex-col bg-white rounded-2xl border border-[#E5E7EB] hover:border-[#A3E635] hover:ring-1 hover:ring-[#A3E635]/30 shadow-[0_4px_25px_rgba(17,24,39,0.015)] hover:shadow-[0_15px_35px_rgba(163,230,53,0.1)] hover:-translate-y-1.5 transition-[transform,border-color,box-shadow] duration-300 relative overflow-hidden h-full"
             >
               
               {/* Card Content - flex layout with equal distribution */}
@@ -127,7 +127,7 @@ export default function Projects() {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#A3E635] to-[#84CC16] hover:from-[#84CC16] hover:to-[#A3E635] text-black font-semibold text-xs rounded-full transition-all duration-300 cursor-pointer shadow-[0_4px_12px_rgba(163,230,53,0.25)] hover:shadow-[0_8px_20px_rgba(163,230,53,0.4)] hover:scale-[1.02] active:scale-[0.98] group/btn"
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#A3E635] to-[#84CC16] hover:from-[#84CC16] hover:to-[#A3E635] text-black font-semibold text-xs rounded-full transition-[transform,box-shadow,background-color] duration-300 cursor-pointer shadow-[0_4px_12px_rgba(163,230,53,0.25)] hover:shadow-[0_8px_20px_rgba(163,230,53,0.4)] hover:scale-[1.02] active:scale-[0.98] group/btn focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111827]"
                       >
                         <Github className="w-4 h-4 text-black transition-transform duration-300 group-hover/btn:translate-x-1" />
                         GitHub

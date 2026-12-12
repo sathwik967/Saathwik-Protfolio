@@ -13,7 +13,10 @@ export default function Hero() {
   const handleScrollToProjects = () => {
     const projectsSec = document.getElementById("featured-projects");
     if (projectsSec) {
-      projectsSec.scrollIntoView({ behavior: "smooth" });
+      const offset = 92;
+      const top = Math.max(0, projectsSec.getBoundingClientRect().top + window.scrollY - offset);
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top, behavior: prefersReducedMotion ? "auto" : "smooth" });
     }
   };
 
@@ -52,18 +55,18 @@ export default function Hero() {
             {/* Title & Introduction */}
             <div className="space-y-3 w-full">
               <motion.p 
-                initial={{ opacity: 0, y: 15 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+                transition={{ duration: 0.45, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
                 className="text-xs uppercase tracking-[0.25em] text-[#6B7280] font-mono font-semibold"
               >
                 Hi, I'm
               </motion.p>
               
               <motion.h1 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.25, ease: "easeOut" }}
+                transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
                 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-display font-extrabold tracking-tighter leading-[1.05] select-none text-[#111827]"
               >
                 SAATHWIK R
@@ -73,7 +76,7 @@ export default function Hero() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.40, ease: "easeOut" }}
+                transition={{ duration: 0.45, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
                 className="pt-1"
               >
                 <h2 className="text-xs sm:text-sm md:text-base lg:text-md font-sans font-bold tracking-[0.15em] text-[#A3E635] uppercase">
@@ -86,7 +89,7 @@ export default function Hero() {
             <motion.p 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.55, ease: "easeOut" }}
+              transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="text-[#6B7280] text-sm md:text-base leading-relaxed max-w-2xl font-normal"
             >
               I’m an AI/ML and Full-Stack Developer focused on building intelligent, scalable solutions with Machine Learning, Deep Learning, NLP, and modern web technologies. I combine problem-solving with practical software development to turn real-world challenges into impactful applications.
@@ -96,7 +99,7 @@ export default function Hero() {
             <motion.div 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.70, ease: "easeOut" }}
+              transition={{ duration: 0.5, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col gap-3.5 w-full text-left font-medium max-w-xl pt-2"
             >
               <div className="flex items-center gap-3 text-[#6B7280]">
@@ -132,9 +135,9 @@ export default function Hero() {
 
             {/* Action Buttons */}
             <motion.div 
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.85, ease: "easeOut" }}
+              transition={{ duration: 0.5, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-wrap justify-center md:justify-start items-center gap-3 pt-3"
             >
               <button
@@ -218,6 +221,8 @@ export default function Hero() {
                     id="profile-photo-img"
                     src="/profile_photo.jpg.jpeg"
                     alt="SAATHWIK R Profile"
+                    fetchPriority="high"
+                    decoding="async"
                     className="w-full h-full object-cover object-center select-none transition-transform duration-500 group-hover:scale-[1.02]"
                     style={{ filter: "brightness(1.01) contrast(1.02) saturate(1.0)" }}
                     referrerPolicy="no-referrer"
@@ -231,14 +236,14 @@ export default function Hero() {
       </div>
 
       {/* Scroll Indicator */}
-      <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-1.5 text-[#6B7280]/60 pointer-events-none z-10">
+      <div className="hidden sm:flex absolute bottom-6 left-1/2 -translate-x-1/2 flex-col items-center gap-1.5 text-[#6B7280]/60 pointer-events-none z-10">
         <span className="text-[9px] uppercase tracking-widest font-semibold text-[#6B7280]/50 font-sans">Scroll to Explore</span>
         <motion.div 
           animate={{ y: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5 }}
-          className="w-4 h-7 border border-[#E5E7EB] rounded-full flex justify-center p-0.5"
+          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
+          className="w-4 h-7 border border-[#E5E7EB] rounded-full flex justify-center p-1"
         >
-          <div className="w-1 h-1.5 bg-[#A3E635] rounded-full animate-bounce" />
+          <div className="w-1 h-1.5 bg-[#A3E635] rounded-full" />
         </motion.div>
       </div>
     </section>

@@ -4,21 +4,15 @@ import { motion } from "motion/react";
 export default function TechBackground() {
   return (
     <div className="fixed inset-0 w-full h-full -z-20 pointer-events-none overflow-hidden bg-[#F9FAFB]">
-      {/* 1. Base Layer: Premium off-white / white luxury gradient transition */}
-      <motion.div 
-        className="absolute inset-0 bg-gradient-to-tr from-[#F9FAFB] via-[#F9FAFB] to-[#FFFFFF]"
-        animate={{
-          background: [
-            "linear-gradient(45deg, #F9FAFB 0%, #FFFFFF 50%, #F9FAFB 100%)",
-            "linear-gradient(135deg, #FFFFFF 0%, #F9FAFB 50%, #FFFFFF 100%)",
-            "linear-gradient(225deg, #F9FAFB 0%, #FFFFFF 50%, #F9FAFB 100%)",
-            "linear-gradient(315deg, #FFFFFF 0%, #F9FAFB 50%, #FFFFFF 100%)",
-          ]
-        }}
+      {/* 1. Base Layer: Premium off-white / white luxury gradient */}
+      <div className="absolute inset-0 bg-gradient-to-tr from-[#F9FAFB] via-[#F9FAFB] to-[#FFFFFF]" />
+      <motion.div
+        className="absolute inset-0 bg-gradient-to-bl from-[#FFFFFF] via-[#F9FAFB] to-[#FFFFFF] will-change-[opacity]"
+        animate={{ opacity: [0.2, 0.7, 0.2] }}
         transition={{
-          duration: 30,
+          duration: 18,
           repeat: Infinity,
-          ease: "linear"
+          ease: "easeInOut"
         }}
       />
 
@@ -37,7 +31,7 @@ export default function TechBackground() {
 
       {/* 4. Faint abstract circular lines and line graphics similar to reference */}
       <motion.div 
-        className="absolute top-[10%] right-[10%] text-[#A3E635]/8 pointer-events-none"
+        className="absolute top-[10%] right-[10%] text-[#A3E635]/8 pointer-events-none will-change-transform"
         animate={{
           y: [0, -8, 0],
           rotate: [0, 1.5, 0]
@@ -56,7 +50,7 @@ export default function TechBackground() {
       </motion.div>
 
       <motion.div 
-        className="absolute bottom-[15%] left-[8%] text-[#84CC16]/8 pointer-events-none"
+        className="absolute bottom-[15%] left-[8%] text-[#84CC16]/8 pointer-events-none will-change-transform"
         animate={{
           y: [0, 10, 0],
           rotate: [0, -2, 0]

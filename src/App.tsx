@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { MotionConfig } from "motion/react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -20,6 +21,7 @@ export default function App() {
   }, []);
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="relative min-h-screen text-[#111827] antialiased">
       <CursorEffect />
       {/* Premium Corporate Technology Background */}
@@ -61,5 +63,6 @@ export default function App() {
       {/* Footer & Waves */}
       <Footer />
     </div>
+    </MotionConfig>
   );
 }
