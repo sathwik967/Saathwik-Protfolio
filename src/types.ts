@@ -3,8 +3,8 @@ export interface Project {
   title: string;
   description: string;
   tags: string[];
-  githubUrl: string;
-  liveUrl: string;
+  githubUrl?: string;
+  liveUrl?: string;
   image: string; // Dynamic drawing/mockup or premium CSS illustration representation
 }
 

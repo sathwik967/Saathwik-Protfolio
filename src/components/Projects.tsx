@@ -40,6 +40,15 @@ export default function Projects() {
       githubUrl: "https://github.com/vcodingithard/DBMS_PROJECT",
       liveUrl: "https://github.com/vcodingithard/DBMS_PROJECT",
       image: "event"
+    },
+    {
+      id: "academic-analysis-system",
+      title: "Academic Analysis System",
+      description: "Developed an end-to-end academic analytics platform that integrates student performance, attendance, course, and facilitator data to generate actionable academic insights. Built automated data workflows using Apache Airflow, REST APIs with FastAPI, interactive dashboards using React, and PostgreSQL-based analytics, with Docker used for containerized deployment and environment management.",
+      tags: ["Python", "FastAPI", "React", "PostgreSQL", "Apache Airflow", "Docker"],
+      githubUrl: "https://github.com/sathwik967/Academic_Analysis",
+      liveUrl: "https://github.com/sathwik967/Academic_Analysis",
+      image: "academic"
     }
   ];
 
@@ -112,17 +121,19 @@ export default function Projects() {
                   </div>
   
                   {/* Buttons Grid */}
-                  <div className="border-t border-[#E5E7EB] pt-5 flex justify-stretch">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#A3E635] to-[#84CC16] hover:from-[#84CC16] hover:to-[#A3E635] text-black font-semibold text-xs rounded-full transition-all duration-300 cursor-pointer shadow-[0_4px_12px_rgba(163,230,53,0.25)] hover:shadow-[0_8px_20px_rgba(163,230,53,0.4)] hover:scale-[1.02] active:scale-[0.98] group/btn"
-                    >
-                      <Github className="w-4 h-4 text-black transition-transform duration-300 group-hover/btn:translate-x-1" />
-                      GitHub
-                    </a>
-                  </div>
+                  {project.githubUrl && (
+                    <div className="border-t border-[#E5E7EB] pt-5 flex justify-stretch">
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-gradient-to-r from-[#A3E635] to-[#84CC16] hover:from-[#84CC16] hover:to-[#A3E635] text-black font-semibold text-xs rounded-full transition-all duration-300 cursor-pointer shadow-[0_4px_12px_rgba(163,230,53,0.25)] hover:shadow-[0_8px_20px_rgba(163,230,53,0.4)] hover:scale-[1.02] active:scale-[0.98] group/btn"
+                      >
+                        <Github className="w-4 h-4 text-black transition-transform duration-300 group-hover/btn:translate-x-1" />
+                        GitHub
+                      </a>
+                    </div>
+                  )}
                 </div>
   
               </div>
